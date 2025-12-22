@@ -20,7 +20,7 @@ const server = http.createServer(app);
 // Initialize Socket.io
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:8080", "http://localhost:8081"], // Matches your Frontend Port
+    origin: ["http://localhost:8080", "http://localhost:8081", "https://uevent-frontend.onrender.com"], // Matches your Frontend Port
     methods: ["GET", "POST"],
   },
 });
