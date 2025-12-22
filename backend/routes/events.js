@@ -15,8 +15,8 @@ sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 router.post('/', auth('admin'), async (req, res) => {
   try {
     const { title, description, date, seats, venue } = req.body;
-    if (!title || !date || !seats) {
-      return res.status(400).json({ msg: 'Title, date and seats are required' });
+    if (!title || !date || !seats || !venue) {
+      return res.status(400).json({ msg: 'Title, date, seats, and venue are required' });
     }
     const event = new Event({ title, description, date, seats, venue });
     await event.save();
