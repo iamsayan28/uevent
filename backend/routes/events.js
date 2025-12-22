@@ -119,23 +119,28 @@ router.post('/book/:id', auth('user'), async (req, res) => {
     const base64Data = qrCodeUrl.replace(/^data:image\/png;base64,/, "");
 
     const msg = {
-      to: user.email, 
-      from: process.env.SENDGRID_FROM_EMAIL, 
-      subject: `Ticket: ${event.title}`,
+      to: user.email,
+      from: process.env.SENDGRID_FROM_EMAIL,
+      subject: `Ticket Confirmed: ${event.title}`,
       text: `Your ticket for ${event.title} is confirmed.`,
       html: `
-        <div style="font-family: Arial, sans-serif; color: #333; max-width: 600px; margin: 0 auto; background: #fff; padding: 20px;">
-          <h2 style="color: #e11d48; text-align: center;">Booking Confirmed!</h2>
-          <div style="border: 2px dashed #e11d48; padding: 20px; border-radius: 8px; text-align: center; background-color: #fff;">
-            <h3 style="margin-top: 0; color: #000;">${event.title}</h3>
-            <p style="margin: 5px 0; color: #444;"><strong>Date:</strong> ${new Date(event.date).toLocaleDateString()}</p>
-            <p style="margin: 5px 0; color: #444;"><strong>Venue:</strong> ${event.venue}</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 20px; border: 1px solid #e0e0e0;">
+          <h2 style="color: #e11d48; text-align: center; margin-bottom: 20px;">Booking Confirmed!</h2>
+          
+          <div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; text-align: center; border: 2px dashed #e11d48;">
+            <h3 style="margin-top: 0; color: #000; font-size: 24px;">${event.title}</h3>
+            <p style="color: #444; font-size: 16px;"><strong>Date:</strong> ${new Date(event.date).toLocaleDateString()}</p>
+            <p style="color: #444; font-size: 16px;"><strong>Venue:</strong> ${event.venue}</p>
             
-            <div style="margin: 20px auto; width: 220px; background-color: #fff; padding: 10px;">
-              <img src="cid:ticket_qr" alt="Ticket QR Code" style="width: 200px; height: 200px; display: block; margin: 0 auto;" />
-            </div>
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+              <tr>
+                <td align="center" style="padding: 20px 0;">
+                  <img src="cid:ticket_qr" alt="Ticket QR Code" width="200" height="200" style="display: block; border: 0; outline: none; text-decoration: none;" />
+                </td>
+              </tr>
+            </table>
             
-            <p style="color: #666; font-size: 12px;">Scan this code at the entrance.</p>
+            <p style="color: #666; font-size: 14px; margin-top: 10px;">Scan this code at the entrance.</p>
           </div>
         </div>
       `,
@@ -144,8 +149,8 @@ router.post('/book/:id', auth('user'), async (req, res) => {
           content: base64Data,
           filename: "ticket-qr.png",
           type: "image/png",
-          disposition: "inline", 
-          content_id: "ticket_qr" 
+          disposition: "inline",
+          content_id: "ticket_qr"
         }
       ]
     };
