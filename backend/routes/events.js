@@ -131,9 +131,6 @@ router.post('/book/:id', auth('user'), async (req, res) => {
             <p style="margin: 5px 0; color: #444;"><strong>Date:</strong> ${new Date(event.date).toLocaleDateString()}</p>
             <p style="margin: 5px 0; color: #444;"><strong>Venue:</strong> ${event.venue}</p>
             
-            // <div style="margin: 20px 0; background-color: #fff; display: inline-block; padding: 10px;">
-            //   <img src="cid:ticket_qr" alt="Ticket QR Code" style="width: 200px; height: 200px; display: block;" />
-            // </div>
             <div style="margin: 20px auto; width: 220px; background-color: #fff; padding: 10px;">
               <img src="cid:ticket_qr" alt="Ticket QR Code" style="width: 200px; height: 200px; display: block; margin: 0 auto;" />
             </div>
